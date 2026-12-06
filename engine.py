@@ -529,7 +529,7 @@ def check_claim(claim: str, index: Index, context_policy: str = "") -> Result:
                           0.8, needs_review=True, nearest=f"{near.ref}: {near.effective}", cited=cites)
         return Result(claim, "FALSE", [], "", "invented",
                       "No clause in the 14 policies or the Amendments Register says this.", 1 - cov,
-                      nearest=f"{near.ref}: {near.effective}", cited=cites)
+                      nearest=f"{near.ref}: {near.effective}" if near.kind == "statement" else "", cited=cites)
 
     # candidates: clauses that cover the claim; prefer one whose facts all line up, then the best coverage
     cands = [r for s, r in scores[:8] if s >= best_s - 0.30 and index.coverage(toks, r) >= INV_T]

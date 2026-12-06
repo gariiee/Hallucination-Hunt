@@ -14,20 +14,37 @@ st.set_page_config(page_title="Hallucination Hunt", page_icon="🔎", layout="wi
 
 CSS = """
 <style>
-.block-container{max-width:1080px;padding-top:2rem}
-.hh-claim{border:1px solid #d8dde6;border-left:8px solid #999;border-radius:10px;padding:14px 16px;margin:10px 0;background:#fff;color:#1b2430}
-.hh-claim.t{border-left-color:#1a9c5b;background:#f2fbf6}.hh-claim.f{border-left-color:#d6342c;background:#fff5f4}
-.hh-badge{display:inline-block;font-weight:800;letter-spacing:.04em;padding:2px 12px;border-radius:999px;color:#fff;font-size:.85rem;margin-right:8px}
-.hh-badge.t{background:#1a9c5b}.hh-badge.f{background:#d6342c}
-.hh-ref{display:inline-block;font-weight:700;background:#1b2430;color:#fff;border-radius:6px;padding:1px 9px;margin-right:6px;font-size:.85rem}
-.hh-ref.a{background:#7a4cc2}
-.hh-quote{margin-top:8px;padding:8px 12px;border-left:3px solid #1b2430;background:rgba(27,36,48,.06);font-style:italic}
-.hh-why{margin-top:6px;font-size:.9rem;color:#46515f}
-.hh-tag{font-size:.75rem;color:#6a7685;margin-left:6px}
-.hh-sum{display:flex;gap:12px;margin:8px 0 4px}.hh-sum div{flex:1;padding:12px;border-radius:10px;text-align:center;font-weight:700}
-.hh-sum .a{background:#e8f5ee;color:#126b3e}.hh-sum .b{background:#fdeceb;color:#a3231c}.hh-sum .c{background:#eef1f6;color:#1b2430}
-@media (prefers-color-scheme: dark){.hh-claim{background:#171c24;color:#e8ecf2;border-color:#2c3542}.hh-claim.t{background:#10261b}.hh-claim.f{background:#2a1513}
-.hh-why{color:#a9b4c2}.hh-quote{background:rgba(255,255,255,.07)}}
+.stApp{background:#000}
+.stApp::before{content:"";position:fixed;inset:-10% -10% auto -10%;height:95vh;z-index:0;pointer-events:none;opacity:.85;filter:blur(46px);
+ background:radial-gradient(40% 55% at 28% 38%,rgba(255,255,255,.34),transparent 70%),radial-gradient(35% 45% at 70% 52%,rgba(255,255,255,.2),transparent 72%),
+ radial-gradient(60% 30% at 50% 95%,rgba(255,255,255,.16),transparent 70%);animation:hhdrift 18s ease-in-out infinite alternate}
+@keyframes hhdrift{from{transform:translate3d(-3%,0,0) scale(1)}to{transform:translate3d(4%,3%,0) scale(1.12)}}
+.block-container{max-width:1040px;padding-top:1.5rem;position:relative;z-index:1}
+header[data-testid="stHeader"]{background:transparent}
+[data-testid="stSidebar"]{background:rgba(10,10,12,.92)}
+.hh-hero{text-align:center;padding:42px 0 18px}
+.hh-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:.9rem;color:#f4f4f5}
+.hh-pill i{width:7px;height:7px;border-radius:50%;background:#bbb;display:inline-block}
+.hh-hero h1{font-weight:300;font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.08;letter-spacing:-.02em;margin:22px 0 14px;color:#fff;padding:0}
+.hh-hero p{color:#c5c5cb;max-width:620px;margin:0 auto;font-size:1.02rem;line-height:1.6}
+.hh-btns{display:flex;gap:14px;justify-content:center;margin:24px 0 8px;flex-wrap:wrap}
+.hh-btn{padding:11px 24px;border-radius:12px;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.55);color:#fff;font-weight:500;box-shadow:0 0 18px rgba(255,255,255,.12)}
+.stButton>button{border-radius:12px;border:1px solid rgba(255,255,255,.75);background:rgba(0,0,0,.6);color:#fff;box-shadow:0 0 18px rgba(255,255,255,.1)}
+.stButton>button:hover{background:#fff;color:#000;border-color:#fff}
+.stTabs [data-baseweb="tab-list"]{border-bottom:1px solid rgba(255,255,255,.12)}
+textarea,[data-baseweb="select"]>div{background:rgba(12,12,14,.85)!important;border-radius:12px!important}
+.hh-claim{border:1px solid rgba(255,255,255,.12);border-left:6px solid #777;border-radius:14px;padding:16px 18px;margin:12px 0;background:rgba(14,14,17,.82);backdrop-filter:blur(6px);color:#f1f1f3}
+.hh-claim.t{border-left-color:#3ddc97;background:linear-gradient(90deg,rgba(61,220,151,.10),rgba(14,14,17,.82) 40%)}
+.hh-claim.f{border-left-color:#ff5d57;background:linear-gradient(90deg,rgba(255,93,87,.12),rgba(14,14,17,.82) 40%)}
+.hh-badge{display:inline-block;font-weight:700;letter-spacing:.06em;padding:2px 12px;border-radius:999px;font-size:.8rem;margin-right:8px;color:#000}
+.hh-badge.t{background:#3ddc97}.hh-badge.f{background:#ff5d57}
+.hh-ref{display:inline-block;font-weight:600;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:1px 10px;margin-right:6px;font-size:.82rem}
+.hh-ref.a{background:rgba(160,120,255,.22);border-color:rgba(160,120,255,.6)}
+.hh-quote{margin-top:10px;padding:9px 13px;border-left:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.06);font-style:italic;color:#e6e6ea}
+.hh-why{margin-top:7px;font-size:.9rem;color:#a9a9b3}
+.hh-tag{font-size:.75rem;color:#8e8e99;margin-left:6px}
+.hh-sum{display:flex;gap:12px;margin:10px 0 4px}.hh-sum div{flex:1;padding:14px;border-radius:14px;text-align:center;font-weight:600;border:1px solid rgba(255,255,255,.12);background:rgba(14,14,17,.8)}
+.hh-sum .a{color:#3ddc97}.hh-sum .b{color:#ff5d57}.hh-sum .c{color:#fff}
 </style>
 """
 st.markdown(CSS, unsafe_allow_html=True)
@@ -80,8 +97,10 @@ with st.sidebar:
 corpus, index = get_index(as_of)
 items = evaluate.load_items()
 
-st.title("🔎 Hallucination Hunt")
-st.write("Paste any AI answer about Mopane University's policies. Each claim is marked **TRUE** or **FALSE** with the clause that proves it.")
+st.markdown("""<div class="hh-hero"><span class="hh-pill"><i></i>Checking AI answers against the rulebook</span>
+<h1>Every claim.<br>True or false.<br>With the clause.</h1>
+<p>Paste any AI answer about Mopane University's policies. We split it into claims and prove each one against the 14 policies and the 2026 amendments.</p>
+</div>""", unsafe_allow_html=True)
 
 tab_check, tab_score, tab_pol, tab_how = st.tabs(["Check an answer", "Practice score", "Policies", "How it works"])
 
